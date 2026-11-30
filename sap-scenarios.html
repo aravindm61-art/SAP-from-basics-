@@ -133,6 +133,12 @@
   .jp-act { white-space:nowrap; }
   .jp-act .pf-btn { margin:2px; padding:3px 9px; }
   @media (max-width:760px) { .jp-big { font-size:26px; } .jp-act { white-space:normal; } }
+  #qrBtn { position:fixed; right:18px; bottom:18px; z-index:50; background:var(--accent); color:#0f1720; border:0; border-radius:24px; padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.4); }
+  #qrBox { position:fixed; right:18px; bottom:68px; z-index:50; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; width:230px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.5); display:none; }
+  #qrBox.open { display:block; }
+  #qrCode { background:#fff; padding:10px; border-radius:8px; display:inline-block; }
+  #qrCode img, #qrCode canvas { display:block; }
+  #qrBox h3 { margin:0 0 2px; font-size:15px; } #qrBox p { margin:2px 0; font-size:12px; color:var(--muted); }
 </style>
 </head>
 <body class="v-start">
@@ -2870,8 +2876,7 @@ function selectModule(key, btn) {
     b.onclick = () => showScenario(key, i, b);
     list.appendChild(b);
   });
-  detail.innerHTML = `<p class="empty">Select a ${m.name} scenario.</p>${creditMain}`;
-  setView("v-list");
+  detail.innerHTML = `<p class="empty">Select a ${m.name} scenario.</p>${creditMain}`;  setView("v-list");
 }
 
 function setView(v) {
@@ -3421,6 +3426,24 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     };
     $("bkReset").onclick = () => { if (confirm("Delete ALL your vocabulary and progress? Export a backup first if you want to keep it.")) { st = { words: [], dir: st.dir || "mix" }; save(); sess = null; $("bkMsg").textContent = "All vocabulary deleted."; } };
   }
+})();
+</script>
+<button id="qrBtn" type="button">📇 Contact QR</button>
+<div id="qrBox">
+  <div id="qrCode"></div>
+  <h3>Aravindan Manoharan</h3>
+  <p>SAP MM &amp; WM Consultant</p>
+  <p>Scan with your phone camera to save my contact</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  var vcard=["BEGIN:VCARD","VERSION:3.0","N:Manoharan;Aravindan;;;","FN:Aravindan Manoharan","TITLE:SAP MM and WM Consultant","TEL;TYPE=CELL:+918747989561","EMAIL:aravindm61@gmail.com","END:VCARD"].join("\n");
+  var box=document.getElementById("qrBox"),done=false;
+  document.getElementById("qrBtn").addEventListener("click",function(){
+    box.classList.toggle("open");
+    if(!done&&window.QRCode){new QRCode(document.getElementById("qrCode"),{text:vcard,width:180,height:180,correctLevel:QRCode.CorrectLevel.M});done=true;}
+  });
 })();
 </script>
 </body>
